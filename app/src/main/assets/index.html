@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>My RGB Remote</title>
+  <style>
+    * { box-sizing: border-box; user-select: none; }
+    body {
+      margin: 0;
+      background-color: #161816;
+      color: #f0f2ef;
+      font-family: sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+    .remote {
+      width: 100%;
+      max-width: 360px;
+      background: #232621;
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    }
+    .title {
+      text-align: center;
+      font-size: 16px;
+      margin-bottom: 16px;
+      color: #c5d1be;
+      font-weight: bold;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    button {
+      height: 52px;
+      border: none;
+      border-radius: 14px;
+      font-weight: bold;
+      font-size: 12px;
+      cursor: pointer;
+      transition: transform 0.1s ease, filter 0.1s ease;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
+    }
+    button:active {
+      transform: scale(0.92);
+      filter: brightness(1.15);
+    }
+    .dark-btn { background: #343931; color: #ffffff; }
+    .off { background: #212121; color: #ff5252; border: 1px solid #ff5252; }
+    .on { background: #d32f2f; color: #ffffff; }
+    .mode { background: #3b4735; color: #e2ebd9; font-size: 11px; }
+  </style>
+</head>
+<body>
+  <div class="remote">
+    <div class="title">RGB Light Remote</div>
+    <div class="grid">
+      <!-- Row 1 -->
+      <button class="dark-btn" onclick="sendIR('0xF700FF')">DIM +</button>
+      <button class="dark-btn" onclick="sendIR('0xF7807F')">DIM -</button>
+      <button class="off" onclick="sendIR('0xF740BF')">OFF</button>
+      <button class="on" onclick="sendIR('0xF7C03F')">ON</button>
+
+      <!-- Row 2 -->
+      <button style="background:#e53935; color:#ffffff;" onclick="sendIR('0xF720DF')">R</button>
+      <button style="background:#43a047; color:#ffffff;" onclick="sendIR('0xF7A05F')">G</button>
+      <button style="background:#1e88e5; color:#ffffff;" onclick="sendIR('0xF7609F')">B</button>
+      <button style="background:#f5f5f5; color:#111111;" onclick="sendIR('0xF7E01F')">W</button>
+
+      <!-- Row 3 -->
+      <button style="background:#ff5722;" onclick="sendIR('0xF710EF')"></button>
+      <button style="background:#66bb6a;" onclick="sendIR('0xF7906F')"></button>
+      <button style="background:#3949ab;" onclick="sendIR('0xF750AF')"></button>
+      <button class="mode" onclick="sendIR('0xF7D02F')">FLASH</button>
+
+      <!-- Row 4 -->
+      <button style="background:#ff7043;" onclick="sendIR('0xF730CF')"></button>
+      <button style="background:#26a69a;" onclick="sendIR('0xF7B04F')"></button>
+      <button style="background:#5e35b1;" onclick="sendIR('0xF7708F')"></button>
+      <button class="mode" onclick="sendIR('0xF7F00F')">STROBE</button>
+
+      <!-- Row 5 -->
+      <button style="background:#ffa726;" onclick="sendIR('0xF708F7')"></button>
+      <button style="background:#29b6f6;" onclick="sendIR('0xF78877')"></button>
+      <button style="background:#8e24aa;" onclick="sendIR('0xF748B7')"></button>
+      <button class="mode" onclick="sendIR('0xF7C837')">FADE</button>
+
+      <!-- Row 6 -->
+      <button style="background:#ffee58;" onclick="sendIR('0xF728D7')"></button>
+      <button style="background:#0288d1;" onclick="sendIR('0xF7A857')"></button>
+      <button style="background:#ec407a;" onclick="sendIR('0xF76897')"></button>
+      <button class="mode" onclick="sendIR('0xF7E817')">SMOOTH</button>
+    </div>
+  </div>
+
+  <script>
+    function sendIR(hexCode) {
+      if (window.AndroidIR) {
+        window.AndroidIR.sendNec(hexCode);
+      }
+      if (navigator.vibrate) {
+        navigator.vibrate(25);
+      }
+    }
+  </script>
+</body>
+</html>
